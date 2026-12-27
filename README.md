@@ -61,7 +61,3 @@ npm start
 ## Permissions and privacy
 
 The extension requests the `tabs` permission to read the current tab's URL when you click **SAVE TAB**. Leads are stored only in your browser; the extension doesn't send them anywhere.
-
-## Built with
-
-HTML, CSS, JavaScript and the Chrome Extensions API. Based on a project from [Scrimba's Learn JavaScript course](https://scrimba.com/learn-javascript-c0v).
