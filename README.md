@@ -33,7 +33,7 @@ There is no build step; Chrome loads the files as they are.
 | **SAVE TAB** | Click to save the current tab's URL |
 | **DELETE ALL** | **Double-click** to delete every saved lead |
 
-Enter full URLs, including `https://`, in the text box. Without it, the saved link won't open the right page.
+You can leave out `https://` when typing a link: `google.com` opens `https://google.com`. Blank input is ignored.
 
 ## Project structure
 

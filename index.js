@@ -19,12 +19,18 @@ tabBtn.addEventListener("click", function(){
     })
 })
 
+// Links without a scheme (e.g. "google.com") need https:// to open correctly
+function toUrl(lead) {
+    const hasScheme = /^([a-z][a-z0-9+.-]*:\/\/|mailto:|tel:|about:)/i.test(lead)
+    return hasScheme ? lead : "https://" + lead
+}
+
 function render(leads) {
     let listItems = ""
     for (let i = 0; i < leads.length; i++) {
         listItems += `
             <li>
-                <a target='_blank' href='${leads[i]}'>
+                <a target='_blank' href='${toUrl(leads[i])}'>
                     ${leads[i]}
                 </a>
             </li>
@@ -40,7 +46,11 @@ deleteBtn.addEventListener("dblclick", function() {
 })
 
 inputBtn.addEventListener("click", function() {
-    myLeads.push(inputEl.value)
+    const lead = inputEl.value.trim()
+    if (!lead) {
+        return
+    }
+    myLeads.push(lead)
     inputEl.value = ""
     localStorage.setItem("myLeads", JSON.stringify(myLeads) )
     render(myLeads)
