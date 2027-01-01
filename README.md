@@ -1,63 +1,66 @@
-# Leads Tracker – Chrome Extension
+# Leads Tracker
 
-A small Chrome extension for saving leads. Type in a link or grab the URL of the tab you're on, and keep the list in the extension's popup.
+A small web app for saving links. Leads are stored in a Firebase Realtime Database, so the same list shows up on every device.
+
+It started as a Chrome extension that kept leads in the browser, and was then converted into a web app you can install on your phone.
+
+**Live app:** https://preetlakra.github.io/lead-tracker-app/
 
 ## Features
 
 - **Save input** – add whatever you type in the text box to your list
-- **Save tab** – add the URL of the current tab in one click
 - **Clickable list** – each saved link opens in a new tab
 - **Delete all** – double-click the button to clear the list
-- **Persistent** – leads are kept in `localStorage`, so they are still there after you close the popup
+- **Synced** – leads are saved online, so your phone and computer share one list
+- **Installable** – add it to your phone's home screen and open it like an app
 
-## Installation
+## Add it to your iPhone home screen
 
-1. Download this repository (**Code → Download ZIP**, then unzip it) or clone it:
+1. Open the [live app](https://preetlakra.github.io/lead-tracker-app/) in Safari.
+2. Tap the **Share** button.
+3. Tap **Add to Home Screen**, then **Add**.
 
-   ```bash
-   git clone https://github.com/preetlakra/lead-tracker-chrome-extention.git
-   ```
-
-2. Open `chrome://extensions` in Chrome.
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select the project folder.
-5. Pin **Leads tracker** from the extensions menu for quick access.
-
-There is no build step; Chrome loads the files as they are.
+The app needs an internet connection to load and sync your leads.
 
 ## Usage
 
 | Button | Action |
 | --- | --- |
 | **SAVE INPUT** | Click to save the text in the input box |
-| **SAVE TAB** | Click to save the current tab's URL |
 | **DELETE ALL** | **Double-click** to delete every saved lead |
 
 You can leave out `https://` when typing a link: `google.com` opens `https://google.com`. Blank input is ignored.
 
-## Project structure
-
-```
-├── manifest.json    # Extension configuration (Manifest V3)
-├── index.html       # Popup markup
-├── index.css        # Popup styles
-├── index.js         # Saving, displaying and deleting leads
-├── icon.png         # Toolbar icon
-├── package.json     # Vite scripts for optional local preview
-└── vite.config.js   # Vite configuration
-```
-
-## Local preview (optional)
-
-To work on the popup's look as a normal web page:
+## Run it locally
 
 ```bash
+git clone https://github.com/preetlakra/lead-tracker-app.git
+cd lead-tracker-app
 npm install
 npm start
 ```
 
-**SAVE TAB** only works when the project is loaded as an extension, because it uses the `chrome.tabs` API.
+Then open http://localhost:5173. The local version uses the same database as the live app.
 
-## Permissions and privacy
+## Use your own database
 
-The extension requests the `tabs` permission to read the current tab's URL when you click **SAVE TAB**. Leads are stored only in your browser; the extension doesn't send them anywhere.
+1. Create a project in the [Firebase console](https://console.firebase.google.com) and add a **Realtime Database**.
+2. Copy the database URL from the **Data** tab.
+3. Replace `databaseURL` in `index.js` with it.
+
+## Privacy
+
+The app has no login, and everyone who opens it uses the same list. Don't save anything private in it. The database URL is visible to every visitor; access is controlled by the Realtime Database **Rules** in Firebase, not by hiding the URL.
+
+## Project structure
+
+```
+├── index.html          # Page markup
+├── index.css           # Styles
+├── index.js            # Firebase connection; saving, displaying and deleting leads
+├── site.webmanifest    # Name and icons for the installed app
+├── *.png, favicon.ico  # App icons
+└── package.json        # Vite scripts for running locally
+```
+
+GitHub Pages serves these files as they are, with no build step.
