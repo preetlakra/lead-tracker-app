@@ -2,6 +2,8 @@
 
 A small web app for saving links. Leads are stored in a Firebase Realtime Database, so the same list shows up on every device.
 
+It started as a Chrome extension that kept leads in the browser, and was then converted into a web app you can install on your phone.
+
 **Live app:** https://preetlakra.github.io/lead-tracker-app/
 
 ## Features
