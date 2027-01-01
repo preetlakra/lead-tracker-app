@@ -8,7 +8,7 @@ import { getDatabase,
         } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js"
 
 const firebaseConfig = {
-    databaseURL: "https://leads-tracker-app-3e22d-default-rtdb.europe-west1.firebasedatabase.app/"
+    databaseURL: import.meta.env.VITE_DATABASE_URL
 }
 
 const app = initializeApp(firebaseConfig)
@@ -63,11 +63,9 @@ onValue(referenceInDB, function(snapshot){
 
 inputBtn.addEventListener("click", function() {
     const lead = inputEl.value.trim()
-    if (!lead) {
-        return
-    }
-    // onValue re-renders the list when the new lead is added
-    push(referenceInDB, lead)
-    inputEl.value = ""
+    if (lead) {
+        push(referenceInDB, lead)
+        inputEl.value = ""
+    }    
 
 })
