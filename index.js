@@ -67,5 +67,7 @@ inputBtn.addEventListener("click", function() {
 
     push(referenceInDB, inputEl.value)
     inputEl.value = ""
+    render(myLeads)
+    
 
 })
