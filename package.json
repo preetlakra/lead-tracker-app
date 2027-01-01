@@ -1,6 +1,7 @@
 {
   "name": "lead-tracker-app",
   "scripts": {
+    "version": "1.0",
     "start": "vite",
     "dev": "vite",
     "build": "vite build",
