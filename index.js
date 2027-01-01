@@ -5,7 +5,6 @@ import { getDatabase,
          push, 
          onValue,
          remove
-
         } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js"
 
 const firebaseConfig = {
@@ -68,6 +67,5 @@ inputBtn.addEventListener("click", function() {
     push(referenceInDB, inputEl.value)
     inputEl.value = ""
     render(myLeads)
-    
 
 })
