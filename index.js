@@ -9,7 +9,7 @@ import { getDatabase,
         } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js"
 
 const firebaseConfig = {
-    databaseURL: import.meta.env.VITE_DATABASE_URL
+    databaseURL: "https://leads-tracker-app-3e22d-default-rtdb.europe-west1.firebasedatabase.app/"
 }
 
 const app = initializeApp(firebaseConfig)
