@@ -17,7 +17,6 @@ const referenceInDB = ref(database, "Leads")
 
 
 
-let myLeads = []
 const inputEl = document.getElementById("input-el")
 const inputBtn = document.getElementById("input-btn")
 const ulEl = document.getElementById("ul-el")
@@ -63,9 +62,12 @@ onValue(referenceInDB, function(snapshot){
 })
 
 inputBtn.addEventListener("click", function() {
-
-    push(referenceInDB, inputEl.value)
+    const lead = inputEl.value.trim()
+    if (!lead) {
+        return
+    }
+    // onValue re-renders the list when the new lead is added
+    push(referenceInDB, lead)
     inputEl.value = ""
-    render(myLeads)
 
 })
